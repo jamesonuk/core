@@ -844,9 +844,9 @@ async def test_service_set_shuffle(
     )
 
     mock_amazon_devices_client.send_media_command.assert_awaited_once()
-    args = mock_amazon_devices_client.send_media_command.call_args.args
-    assert args[1] == AmazonMediaControls.Shuffle
-    assert args[2] is shuffle
+    call = mock_amazon_devices_client.send_media_command.call_args
+    assert call.args[1] == AmazonMediaControls.Shuffle
+    assert call.kwargs["command_setting"] is shuffle
 
 
 async def test_mute_volume_no_volume_state_returns_early(
